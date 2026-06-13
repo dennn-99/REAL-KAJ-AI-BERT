@@ -1,0 +1,15 @@
+- [x] Update `requirements.txt` untuk: easyocr, Pillow, pdfplumber, python-docx, faster-whisper
+- [x] Update `backend/app/services/media_pipeline.py`:
+  - [x] Implement OCR via easyocr untuk image
+  - [x] Implement ekstraksi teks untuk dokumen (pdf/docx/txt) via pdfplumber/python-docx
+  - [x] Implement transkripsi audio via faster-whisper (mp3/wav/ogg/...)
+  - [x] Build `synthetic_text` = (extracted_text + caption + metadata) untuk `analyze_text_content`
+- [x] Update `backend/app/main.py` tambah endpoint `POST /api/training/samples/media` (multipart upload file + label fields)
+- [x] Update frontend:
+  - [x] Tambah form “training media” di `frontend/index.html`
+  - [x] Update `frontend/app.js` untuk POST multipart ke `/api/training/samples/media`
+- [ ] Jalankan backend
+- [ ] Thorough testing:
+  - [ ] `POST /api/analyze/media` untuk image + document + audio (cek bukti ekstraksi di response)
+  - [ ] `POST /api/training/samples/media` menyimpan teks ekstraksi
+  - [ ] `POST /api/training/train` lalu uji inferensi untuk media terkait
